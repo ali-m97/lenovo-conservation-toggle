@@ -1,0 +1,8 @@
+// OPTIONAL passwordless rule: allow active local users to toggle without password.
+// Place at /etc/polkit-1/rules.d/90-lenovo-conservation.rules
+polkit.addRule(function(action, subject) {
+  if (action.id == "mirabbasi.conservation.toggle" &&
+      subject.isInGroup("wheel") && subject.local && subject.active) {
+    return polkit.Result.YES;
+  }
+});

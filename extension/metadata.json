@@ -1,0 +1,12 @@
+{
+  "uuid": "lenovo-conservation-toggle@mirabbasi",
+  "name": "Lenovo Conservation Toggle",
+  "description": "Quick Settings toggle to switch Lenovo conservation mode on/off.",
+  "shell-version": [
+    "45",
+    "46",
+    "47"
+  ],
+  "version": 1,
+  "url": "https://github.com/ali-m97/lenovo-conservation-toggle"
+}

@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Helper to toggle Lenovo conservation mode (requires root)
+set -euo pipefail
+
+SYSFS="/sys/bus/platform/drivers/ideapad_acpi/VPC2004:00/conservation_mode"
+ACTION_ID="mirabbasi.conservation.toggle"
+
+if [[ ${1:-} == "set" && ( ${2:-} == "0" || ${2:-} == "1" ) ]]; then
+  echo "${2}" > "${SYSFS}"
+  exit 0
+fi
+
+echo "Usage: $0 set [0|1]" >&2
+exit 2
